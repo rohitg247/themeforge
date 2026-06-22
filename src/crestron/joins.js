@@ -104,6 +104,15 @@ export const DIGITAL_JOINS = {
 
 export const ANALOG_JOINS = {
   // ============================================
+  // SYSTEM CONTROLS — AUDIO (Sidebar: Presentation / VC) — ported from 17 Pax Boardroom
+  // ============================================
+  SYSTEM_AUDIO_SWITCHER_LEVEL:     10, // [ANALOG 0-100%] Sidebar/SpeakerControl — Presentation volume
+  SYSTEM_AUDIO_FROM_FAR_END_LEVEL: 11, // [ANALOG 0-100%] Sidebar/SpeakerControl — VC volume
+  SYSTEM_AUDIO_SWITCHER_MUTE:      15, // [ANALOG 0 or 1] Sidebar/SpeakerControl — Presentation mute
+  SYSTEM_AUDIO_FROM_FAR_END_MUTE:  16, // [ANALOG 0 or 1] Sidebar/SpeakerControl — VC mute
+  SPEAKER_ON_OFF:                  21, // [LEGACY][ANALOG 0 or 1] SpeakerControl.jsx default powerJoin fallback
+
+  // ============================================
   // LIGHTING POWER (100–102) — 0=OFF, 1=ON
   // ============================================
   LIGHT_CH1_POWER: 100,       // [ANALOG][SYNC — echo required] LightingChannel.jsx - Light 1 power (0=off, 1=on)

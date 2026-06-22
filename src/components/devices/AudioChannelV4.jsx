@@ -58,18 +58,30 @@ const AudioChannel = ({
     sendPulse(sendMuteToggle, muteJoin, `Mute ${!isMuted ? 'ON' : 'OFF'}`);
   };
 
+  // Adjusting volume always implies intent to be heard — auto-unmute, same
+  // convention as AudioChannelV2's ensureChannelOn().
+  const ensureOn = () => {
+    if (isMuted) {
+      setIsMuted(false);
+      sendPulse(sendMuteToggle, muteJoin, `Auto-unmute ${name}`);
+    }
+  };
+
   // Volume handlers
   const handleVolumeChange = (newPercent) => {
+    ensureOn();
     setVolumePercent(newPercent);
   };
 
   const handleVolumeChangeComplete = (finalPercent) => {
+    ensureOn();
     setVolumePercent(finalPercent);
     setVolumeLevel(finalPercent);
     console.log(`📤 ${name}: Volume set to ${finalPercent}% (Join: ${volumeJoin})`);
   };
 
   const handleIncrement = () => {
+    ensureOn();
     const newVolume = Math.min(100, volumePercent + step);
     setVolumePercent(newVolume);
     setVolumeLevel(newVolume);
@@ -77,6 +89,7 @@ const AudioChannel = ({
   };
 
   const handleDecrement = () => {
+    ensureOn();
     const newVolume = Math.max(0, volumePercent - step);
     setVolumePercent(newVolume);
     setVolumeLevel(newVolume);

@@ -64,3 +64,16 @@ This base project is a **browsable library of Crestron touch-panel page designs*
 - **Breakpoints:** the library uses `ipad` (1180–1280×≤820). The old `touchPanel` (1920×1200) breakpoint was removed because it never fires on the deployed hardware; leftover `touchPanel:` classes simply no-op.
 - **OrientationGate:** portrait shows a "Please Rotate" overlay (pure-CSS, MC Hall design); children stay mounted so the Crestron connection never drops.
 - **Build warning** "chunk >500 kB" is the Crestron libraries — pre-existing and harmless.
+
+## Sidebar pattern (Presentation / VC)
+
+`components/layout/Sidebar.jsx` (speaker volume/mute, via `components/devices/SpeakerControl.jsx`) renders only for the `Presentation` and `VC` page types — controlled by **one array in `App.jsx`**, not `catalog.js`:
+
+```js
+const SIDEBAR_ENABLED = true;
+const SHOW_SIDEBAR_ON = ["/view/Presentation", "/view/VC"];
+```
+
+This is deliberate: the real paste-target for this pattern is `Base Project for development` (no catalog file there — pages are wired directly in `App.jsx`), so the enable-list lives where it'll still make sense after a copy-paste. `ContentWrapper` lays out `[content][Sidebar]` as a flex row — `Sidebar` is a normal flex child (not `position: fixed`), so the content area shrinks automatically; no per-page margin classes to maintain. `Sidebar.jsx` itself ships the fixed-route equivalent (`pathname === '/presentation'`, matching 17 Pax Boardroom's actual source) as a commented-out block in the same file, for a 2-line swap when reused in a non-catalog project. Full rationale and decision trail: [`changes.md`](./changes.md#2026-06-22--sidebar-speaker-volumemute-wired-into-presentation--vc).
+
+`SpeakerControl` and the `AudioChannel*` device forks now share one auto-unmute-on-volume-adjust convention (adjusting volume always re-enables a muted channel) — see the same `changes.md` entry for which files needed the fix vs. which already had it.

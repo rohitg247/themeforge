@@ -9,6 +9,7 @@ import {
   Navigate,
 } from "react-router-dom";
 import Navbar from "./components/layout/Navbar";
+import Sidebar from "./components/layout/Sidebar";
 import ShutdownScreen from "./components/ShutdownScreen";
 import ShutdownModal from "./components/modals/ShutdownModal";
 import ErrorBoundary from "./components/ErrorBoundary";
@@ -24,6 +25,13 @@ import SettingsPage from "./pages/SettingsPage";
 // Auto-discovered page catalog (the library content)
 import { findVersion } from "./pages/catalog";
 
+// Sidebar (speaker volume/mute) enable-list — mirrors the SIDEBAR_ENABLED +
+// showSidebar pathname-array pattern used in the room projects' own App.jsx.
+// Catalog routes are /view/<TypeId>/<version>, so we match by prefix to cover
+// every version of a page type in one entry.
+const SIDEBAR_ENABLED = true;
+const SHOW_SIDEBAR_ON = ["/view/Presentation", "/view/VC"];
+
 // Helper: shows the Navbar above page content for the library + page-view routes
 const ContentWrapper = ({ children, onShutdown }) => {
   const location = useLocation();
@@ -32,11 +40,17 @@ const ContentWrapper = ({ children, onShutdown }) => {
     location.pathname === "/settings" ||
     location.pathname.startsWith("/view/");
 
+  const showSidebar =
+    SIDEBAR_ENABLED && SHOW_SIDEBAR_ON.some((p) => location.pathname.startsWith(p));
+
   return (
     <>
       {showNavbar && <Navbar onShutdown={onShutdown} />}
-      <div key={location.pathname} className="flex-1 overflow-hidden">
-        {children}
+      <div className="flex-1 flex overflow-hidden min-h-0">
+        <div key={location.pathname} className="flex-1 overflow-hidden min-h-0">
+          {children}
+        </div>
+        {showSidebar && <Sidebar />}
       </div>
     </>
   );

@@ -117,6 +117,18 @@ The current rule (§2) is the result of narrowing scope down repeatedly: first t
 - **Before adding any new versioned fork, diff the candidate against existing forks of the same component first** — don't assume per-room mapping requires a new file.
 - Keep `docs/changes.md` updated after every concrete fix (chronological, newest first, root-cause explanations) — this has been done consistently and should continue.
 
+## 9. Addendum (2026-06-22) — Sidebar speaker volume/mute control
+
+Separate piece of work from the page-migration above: wired `components/layout/Sidebar.jsx` (speaker volume/mute, via `components/devices/SpeakerControl.jsx`) into the `Presentation` and `VC` page types. Full step-by-step: [`changes.md`](./changes.md#2026-06-22--sidebar-speaker-volumemute-wired-into-presentation--vc); usage-facing summary: [`THEME_LIB_GUIDE.md`](./THEME_LIB_GUIDE.md#sidebar-pattern-presentation--vc).
+
+**Why this took real investigation, not just a code change:** `Sidebar.jsx`/`SpeakerControl.jsx` already existed in base but were dead code (zero importers) and the *wrong* lineage — they matched the older digital-pulse/`AudioContext` design still live in `D:\Rohit\Prod UI Projects\Base Project for development` (the actual paste-target base template all room projects fork from), not the evolved analog/`audioStateStore` design used by the deployed `Infosys\Hyderabad (Completed)\17 Pax Boardroom` fork. Both real projects were read directly before deciding anything — this matters because the two use genuinely different CSS mechanisms for the sidebar slot (Base Project: `position: fixed` + manually-matched `pr-40/pr-52` padding + `cloneElement`-threaded `sidebarEnabled` prop; 17pax: flex-sibling, no fixed positioning, no prop threading).
+
+**Decisions, in case they need revisiting:**
+- Enable-list (`SIDEBAR_ENABLED` + `SHOW_SIDEBAR_ON`) lives in `App.jsx`, not `catalog.js` — explicit user correction, since the real paste-target has no catalog file and wires pages directly in `App.jsx`.
+- Layout: flex-sibling (matches 17pax), not Base Project's current fixed+padding — no per-page margin classes, no second width number to keep in sync. Base Project itself was *not* touched this session (kept compatible for a future small CSS-only migration, by user decision).
+- `SpeakerControl`'s default join props (`ANALOG_JOINS.SPEAKER_VOLUME`/`SPEAKER_ON_OFF`) were kept, not dropped, despite being unreachable under current usage — because the failure mode if they're ever needed (an unmapped route's props falling through to `undefined`, colliding in `audioStateStore`'s template-string keys) is the *same* root cause as the VC Audio modal bug in §4 item 8, not a hypothetical.
+- Auto-unmute-on-volume-adjust was made consistent across **every** existing audio control, not just the new `SpeakerControl` — `AudioChannelV2.jsx` already had this (`ensureChannelOn()`); `AudioChannel.jsx`, `AudioChannelV3.jsx` (digital-mode branch only — its analog branch already had it), and `AudioChannelV4.jsx` did not, and were fixed to match.
+
 ## 8. Gotchas (mechanical, still true)
 
 - Page filenames **must end in the version digit** (`<Type>V<n>.jsx`) or `catalog.js`'s `import.meta.glob` pattern won't list them.

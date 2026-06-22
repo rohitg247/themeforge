@@ -28,17 +28,21 @@ const AudioChannel = ({
     { storageKey: `audioOn_ch${channelId}` },
   );
 
+  // Adjusting volume always implies intent to be heard — auto-unmute, same
+  // convention as AudioChannelV2's ensureChannelOn().
+  const ensureOn = () => { if (!isOn) setOnDigital(true); };
+
   // + button — send new volume as analog join
-  const handleIncrement = () => setAnalog(Math.min(100, volumePercent + step));
+  const handleIncrement = () => { ensureOn(); setAnalog(Math.min(100, volumePercent + step)); };
 
   // - button — send new volume as analog join
-  const handleDecrement = () => setAnalog(Math.max(0, volumePercent - step));
+  const handleDecrement = () => { ensureOn(); setAnalog(Math.max(0, volumePercent - step)); };
 
   // Slider live drag (no backend send until release)
-  const handleVolumeChange = (_newPercent) => {};
+  const handleVolumeChange = (_newPercent) => { ensureOn(); };
 
   // Slider release — send analog join
-  const handleVolumeChangeComplete = (finalPercent) => setAnalog(finalPercent);
+  const handleVolumeChangeComplete = (finalPercent) => { ensureOn(); setAnalog(finalPercent); };
 
   // Speaker toggle — send maintained boolean (true=on/unmuted, false=off/muted)
   const handleSpeakerToggle = () => setOnDigital(!isOn);

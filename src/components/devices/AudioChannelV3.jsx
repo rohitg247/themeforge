@@ -69,10 +69,21 @@ const AudioChannel = ({
     else if (analogOnOff === 0) setAnalogOnOff(1);
   };
 
+  // Digital-mode mute is independent of volume by default — force-unmute on
+  // any volume adjustment so behavior matches the analog-mode branch above
+  // (applyAnalogLevel already re-enables on raise).
+  const ensureOnDigital = () => {
+    if (isMuted) {
+      setIsMuted(false);
+      sendPulse(sendMuteToggle);
+    }
+  };
+
   const handleIncrement = () => {
     if (useAnalogMode) {
       applyAnalogLevel(Math.min(100, analogLevel + step));
     } else {
+      ensureOnDigital();
       const v = Math.min(100, volumePercent + step);
       setVolumePercent(v); setVolumeLevel(v); sendPulse(sendVolUp);
     }
@@ -82,6 +93,7 @@ const AudioChannel = ({
     if (useAnalogMode) {
       applyAnalogLevel(Math.max(0, analogLevel - step));
     } else {
+      ensureOnDigital();
       const v = Math.max(0, volumePercent - step);
       setVolumePercent(v); setVolumeLevel(v); sendPulse(sendVolDown);
     }
@@ -89,12 +101,12 @@ const AudioChannel = ({
 
   const handleVolumeChange = (v) => {
     if (useAnalogMode) applyAnalogLevel(v);
-    else setVolumePercent(v);
+    else { ensureOnDigital(); setVolumePercent(v); }
   };
 
   const handleVolumeChangeComplete = (v) => {
     if (useAnalogMode) applyAnalogLevel(v);
-    else { setVolumePercent(v); setVolumeLevel(v); }
+    else { ensureOnDigital(); setVolumePercent(v); setVolumeLevel(v); }
   };
 
   const handleMuteToggle = () => {

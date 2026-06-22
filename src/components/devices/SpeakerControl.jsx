@@ -1,173 +1,121 @@
 // src/components/devices/SpeakerControl.jsx
 
-import { useState, useEffect } from 'react';
-import { Volume2, Mic, MicOff } from 'lucide-react';
-import { useDigitalJoin, useAnalogJoin } from '../../hooks/useJoin';
-import { useAudioContext } from '../../context/AudioContext';
-import Card, { CardHeader, CardTitle, CardContent } from '../ui/Card';
+import { useRef } from 'react';
+import { Volume2, VolumeX, Plus, Minus } from 'lucide-react';
+import { useAnalogJoin } from '../../hooks/useJoin';
+import { ANALOG_JOINS } from '../../crestron/joins';
+import { useAudioVolume, useAudioMute } from '../../utils/audioStateStore';
+import VolumeSlider from '../ui/VolumeSlider';
 import Button from '../ui/Button';
-import LevelSlider from '../ui/LevelSlider';
 
-// Join numbers are passed as props from Sidebar.jsx — component is join-agnostic
-const SpeakerControl = ({ speakerJoin, micJoin, volumeJoin }) => {
-  // Get master mic state from context (shared across components)
-  const { masterMicOn, setMasterMicOn } = useAudioContext();
+const SpeakerControl = ({
+  volumeJoin = ANALOG_JOINS.SPEAKER_VOLUME,
+  powerJoin = ANALOG_JOINS.SPEAKER_ON_OFF,
+}) => {
+  const [volume, setStoreVolume] = useAudioVolume(volumeJoin, 60);
+  const [isMuted, setStoreMute] = useAudioMute(powerJoin, false);
+  const speakerOn = !isMuted;
 
-  // Local states with persistence (independent of backend) - with validation
-  const [speakerOnLocal, setSpeakerOnLocal] = useState(() => {
-    try {
-      const saved = sessionStorage.getItem('speakerOnLocal');
-      if (saved === null) return true; // default true (on)
+  const [, setSpeakerVolume] = useAnalogJoin(volumeJoin);
+  const [, setSpeakerPower] = useAnalogJoin(powerJoin);
 
-      const parsed = saved === 'true';
-      return typeof parsed === 'boolean' ? parsed : true;
-    } catch (error) {
-      console.error('❌ Failed to restore speaker state from session storage:', error);
-      sessionStorage.removeItem('speakerOnLocal');
-      return true;
+  const throttleTimerRef = useRef(null);
+  const pendingVolumeRef = useRef(volume);
+
+  const ensureSpeakerOn = () => {
+    if (isMuted) {
+      setStoreMute(false);
+      setSpeakerPower(0);
     }
-  });
-
-  const [volumePercent, setVolumePercent] = useState(() => {
-    try {
-      const saved = sessionStorage.getItem('speakerVolume');
-      if (!saved) return 50; // default 50%
-
-      const parsed = parseInt(saved, 10);
-      if (isNaN(parsed) || parsed < 0 || parsed > 100) {
-        console.warn('⚠️ Invalid volume value in storage, using default');
-        sessionStorage.removeItem('speakerVolume');
-        return 50;
-      }
-
-      return parsed;
-    } catch (error) {
-      console.error('❌ Failed to restore volume from session storage:', error);
-      sessionStorage.removeItem('speakerVolume');
-      return 50;
-    }
-  });
-
-  // Analog join for volume — sends 0–100%, hook maps to 0–65535 on the wire
-  const [, setVolumeLevel] = useAnalogJoin(volumeJoin, volumePercent);
-
-  // Persist states to sessionStorage
-  useEffect(() => {
-    sessionStorage.setItem('speakerOnLocal', speakerOnLocal);
-  }, [speakerOnLocal]);
-
-  useEffect(() => {
-    sessionStorage.setItem('speakerVolume', volumePercent);
-  }, [volumePercent]);
-
-  // Digital join for speaker toggle — sends 100ms pulse (join 20 by default from Sidebar)
-  const [, , sendSpeakerToggle] = useDigitalJoin(speakerJoin);
-
-  // Alternative: if the processor exposes this as an analog join (0=OFF, 1=ON) instead:
-  //   const [, setSpeakerAnalog] = useAnalogJoin(speakerJoin);
-  //   setSpeakerAnalog(newState ? 1 : 0);
-
-  // Digital join for mic toggle — same pulse pattern (join 21 by default from Sidebar)
-  const [, , sendMasterMicToggle] = useDigitalJoin(micJoin);
-
-  // Send momentary pulse (true → false) helper
-  const sendPulse = (setter, joinNumber, name) => {
-    console.log(`📤 Sending pulse to ${name} (Join: ${joinNumber})`);
-    setter(true);
-    setTimeout(() => {
-      setter(false);
-      console.log(`✅ Pulse completed for ${name} (Join: ${joinNumber})`);
-    }, 100);
   };
 
-  // Button handlers
+  const sendVolume = (val) => {
+    ensureSpeakerOn();
+    setStoreVolume(val);
+    setSpeakerVolume(val);
+  };
+
+  const handleVolUp = () => sendVolume(Math.min(100, volume + 5));
+  const handleVolDown = () => sendVolume(Math.max(0, volume - 5));
+
+  const handleSliderChange = (v) => {
+    ensureSpeakerOn();
+    setStoreVolume(v);
+    pendingVolumeRef.current = v;
+
+    if (!throttleTimerRef.current) {
+      throttleTimerRef.current = setTimeout(() => {
+        setSpeakerVolume(pendingVolumeRef.current);
+        throttleTimerRef.current = null;
+      }, 100);
+    }
+  };
+
+  const handleSliderChangeComplete = (v) => {
+    ensureSpeakerOn();
+
+    if (throttleTimerRef.current) {
+      clearTimeout(throttleTimerRef.current);
+      throttleTimerRef.current = null;
+    }
+
+    sendVolume(v);
+  };
+
   const handleSpeakerToggle = () => {
-    const newState = !speakerOnLocal;
-    setSpeakerOnLocal(newState);
-    sendPulse(sendSpeakerToggle, speakerJoin, `Speaker Toggle ${newState ? 'ON' : 'OFF'}`);
-  };
-
-  const handleMasterMicToggle = () => {
-    const newState = !masterMicOn;
-    setMasterMicOn(newState); // Update context (automatically shared with other components)
-    sendPulse(sendMasterMicToggle, micJoin, `Master Mic Toggle ${newState ? 'ON' : 'OFF'}`);
-  };
-
-  // Slider change handlers
-  // Update local slider value on drag
-  const handleVolumeChange = (newPercent) => {
-    setVolumePercent(newPercent);
-    console.log(`🎚️ Volume slider changed to: ${newPercent}% (not sent to backend yet)`);
-  };
-
-  // Send updated volume to backend only on slider release
-  const handleVolumeChangeComplete = (finalPercent) => {
-    setVolumePercent(finalPercent);
-    setVolumeLevel(finalPercent);
-    console.log(`📤 Volume RELEASED at: ${finalPercent}% (Analog Join: ${volumeJoin})`);
+    const muted = !isMuted;
+    setStoreMute(muted);
+    setSpeakerPower(muted ? 1 : 0);
   };
 
   return (
-    <Card className="device-card h-full flex flex-col !bg-white">
-      <CardHeader>
-        <CardTitle className="flex items-center justify-center space-x-2 text-center">
-          {/* <Volume2 size={20} /> */}
-          <span>Speaker</span>
-        </CardTitle>
-      </CardHeader>
+    <div className="h-full flex flex-col gap-2 ipad:gap-2.5">
+      <Button
+        variant="success"
+        onClick={handleVolUp}
+        className="w-full flex items-center justify-center py-2 ipad:py-2.5 flex-shrink-0"
+        aria-label="Volume up"
+      >
+        <Plus className="w-4 h-4 ipad:w-5 ipad:h-5" />
+      </Button>
 
-      <CardContent className="space-y-4 flex-1 flex flex-col items-center justify-between">
-        <LevelSlider
-          value={volumePercent}
-          onChange={handleVolumeChange}
-          onChangeComplete={handleVolumeChangeComplete}
+      <div className="flex-1 min-h-0 flex justify-center">
+        <VolumeSlider
+          value={volume}
+          onChange={handleSliderChange}
+          onChangeComplete={handleSliderChangeComplete}
           min={0}
           max={100}
           step={1}
           showValue={true}
-          label="Volume"
-          colorScheme="audio"
-          className="flex-1 flex flex-col items-center justify-center"
+          label=""
+          className="h-full"
         />
+      </div>
 
-        <div className="border-b border-gray-300 w-full" />
+      <Button
+        variant="primary"
+        onClick={handleVolDown}
+        className="w-full flex items-center justify-center py-2 ipad:py-2.5 flex-shrink-0"
+        aria-label="Volume down"
+      >
+        <Minus className="w-4 h-4 ipad:w-5 ipad:h-5" />
+      </Button>
 
-        <Button
-          variant={speakerOnLocal ? 'success' : 'danger'}
-          size="sm"
-          onClick={handleSpeakerToggle}
-          className="min-w-[40px] flex items-center justify-center space-x-2 py-2 h-auto font-semibold flex-shrink-0"
-        >
-          <Volume2 size={20} />
-        </Button>
-
-        <Button
-          variant={masterMicOn ? 'success' : 'danger'}
-          size="sm"
-          onClick={handleMasterMicToggle}
-          className="min-w-[40px] flex items-center justify-center space-x-2 py-2 h-auto font-semibold flex-shrink-0"
-        >
-          {masterMicOn ? <Mic size={20} /> : <MicOff size={20} />}
-        </Button>
-        {/* <Button
-          variant={speakerOnLocal ? 'success' : 'danger'}
-          size="sm"
-          onClick={handleSpeakerToggle}
-          className="small-screen-tight w-full flex items-center justify-center space-x-2 py-1 h-auto font-semibold flex-shrink-0"
-        >
-          <Volume2 size={20} />
-        </Button>
-
-        <Button
-          variant={masterMicOnLocal ? 'success' : 'danger'}
-          size="sm"
-          onClick={handleMasterMicToggle}
-          className="small-screen-tight w-full flex items-center justify-center space-x-2 py-1 h-auto font-semibold flex-shrink-0"
-        >
-          {masterMicOnLocal ? <Mic size={20} /> : <MicOff size={20} />}
-        </Button> */}
-      </CardContent>
-    </Card>
+      <button
+        type="button"
+        onClick={handleSpeakerToggle}
+        className={`w-full flex items-center justify-center py-2.5 ipad:py-3 rounded-xl border-2 border-transparent transition-all duration-200 active:scale-[0.97] select-none flex-shrink-0 shadow-md text-white ${
+          speakerOn ? 'bg-green-500' : 'bg-danger'
+        }`}
+        aria-pressed={speakerOn}
+      >
+        {speakerOn
+          ? <Volume2 className="w-4 h-4 ipad:w-5 ipad:h-5" />
+          : <VolumeX className="w-4 h-4 ipad:w-5 ipad:h-5" />
+        }
+      </button>
+    </div>
   );
 };
 

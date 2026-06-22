@@ -3,6 +3,7 @@
 > **Created:** 2026-06-20 15:13 IST · **Last updated:** 2026-06-22
 > **Status:** ✅ Migration complete (all 21 page versions build). Final approach = base-canonical (see [`summaryhandoff.md`](./summaryhandoff.md) and [`THEME_LIB_GUIDE.md`](./THEME_LIB_GUIDE.md) for the authoritative current-state docs; sections below are the original plan/audit).
 > **Canonical copy:** `C:\Users\rohitgupta\.claude\plans\i-have-a-base-wondrous-lecun.md`
+> **Addendum (2026-06-22):** Sidebar speaker control wired into Presentation/VC — see [Addendum section](#addendum-2026-06-22--sidebar-speaker-volumemute-control) below. Canonical plan copy: `C:\Users\rohitgupta\.claude\plans\fizzy-fluttering-sketch.md`.
 > Companion docs: [`changes.md`](./changes.md) · [`summaryhandoff.md`](./summaryhandoff.md)
 
 ---
@@ -88,3 +89,21 @@ src/
 - `npm run dev`; Landing → Main shows browser with correct version counts; no import errors.
 - Click a type card → navbar shows `V1…Vn` + Back; each version matches its source app at desktop + ipad.
 - Copy-a-page drill: copy one untouched page file into a separate project → renders identically.
+
+---
+
+## Addendum (2026-06-22) — Sidebar speaker volume/mute control
+
+> Separate from the page-migration work above — this addendum covers wiring a `Sidebar` (speaker volume/mute) into the `Presentation` and `VC` page types. Full reasoning and decision trail: [`changes.md`](./changes.md#2026-06-22--sidebar-speaker-volumemute-wired-into-presentation--vc). Canonical plan file for this addendum: `C:\Users\rohitgupta\.claude\plans\fizzy-fluttering-sketch.md`.
+
+**Why:** the existing `Sidebar.jsx`/`SpeakerControl.jsx` in base were dead code (never imported by `App.jsx`) and matched the *wrong* lineage — the older digital-pulse/`AudioContext` design still live in the real paste-target, `D:\Rohit\Prod UI Projects\Base Project for development`, rather than the evolved analog/`audioStateStore` design used by the deployed `17 Pax Boardroom` fork. Both real projects were read directly to settle this rather than guessing.
+
+**Key decisions (see `changes.md` for full rationale):**
+- Enable-list (`SIDEBAR_ENABLED` + `SHOW_SIDEBAR_ON`) lives in `App.jsx`, **not** `catalog.js` — the real paste-target has no catalog file.
+- `Sidebar`/`SpeakerControl` are a verbatim port of 17pax's version (`{ volumeJoin, powerJoin }`, `VolumeSlider`, `utils/audioStateStore.js`, auto-unmute-on-adjust), including its default join props (kept deliberately as a guard against an unmapped route falling through to `undefined` joins — a failure mode already proven in this codebase, see the VC Audio modal bug in `changes.md`).
+- Layout is flex-sibling (`Sidebar` as a normal flex child), not `Base Project`'s current fixed+padding-right mechanism — no per-page margin classes, no second width number to keep in sync. `Sidebar.jsx` ships the fixed-route (non-catalog) equivalent as a commented-out block in the same file for a 2-line swap when copied elsewhere.
+- Auto-unmute-on-volume-adjust was made consistent across **every** existing audio control (`AudioChannel.jsx`, `AudioChannelV3.jsx`'s digital branch, `AudioChannelV4.jsx`), not just the new `SpeakerControl`.
+
+**Explicitly deferred:** `Base Project for development` itself is not edited — kept compatible for a future copy-paste, with a small noted CSS migration (drop `fixed`, adopt the flex-row wrapper) when the user is ready.
+
+
