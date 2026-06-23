@@ -25,6 +25,7 @@ import {
   LayoutGrid,
   Activity,
   Lightbulb,
+  LayoutDashboard,
 } from "lucide-react";
 
 // Page-type cards shown on the Main library page (order = display order).
@@ -40,6 +41,7 @@ export const PAGE_TYPES = [
   { id: "VideoWall",       label: "Video Wall",         icon: LayoutGrid },
   { id: "DeviceStatus",    label: "Device Status",      icon: Activity },
   { id: "Lighting",        label: "Lighting",           icon: Lightbulb },
+  { id: "RoomControls",    label: "Room Controls",      icon: LayoutDashboard },
 ];
 
 const KNOWN_IDS = new Set(PAGE_TYPES.map((t) => t.id));

@@ -175,57 +175,57 @@
   --color-shadow: rgba(0, 0, 0, 0.05);
 } */
 
-/* Blue Dark Mode (Alt+2) - IMPROVED DARK THEME */
+/* Ocean Blue Theme (Alt+2) - exact match to BeFree's own "ocean-blue" brand theme */
 [data-theme="blue-dark"] {
-  /* Primary Color Scale - BRIGHTER for better visibility */
-  --color-primary-50: #e0f0ff;
-  --color-primary-100: #b3d9ff;
-  --color-primary-200: #80c1ff;
-  --color-primary-300: #5ba3ff;
-  --color-primary-400: #3d8fff;
-  --color-primary-500: #1a75ff;
-  --color-primary-600: #0066ff;
-  --color-primary-700: #0052cc;
-  --color-primary-800: #0043a8;
-  --color-primary-900: #003585;
-  --color-primary: var(--color-primary-400); /* Bright blue as default */
-  --color-primary-light: #001b33;
+  /* Primary Color Scale - Based on #0076A8 (BeFree Ocean Blue) */
+  --color-primary-50: #e6f4fa;
+  --color-primary-100: #cce9f5;
+  --color-primary-200: #99d3eb;
+  --color-primary-300: #66bde1;
+  --color-primary-400: #33a7d7;
+  --color-primary-500: #0076A8;
+  --color-primary-600: #006591;
+  --color-primary-700: #00547a;
+  --color-primary-800: #003f5c;
+  --color-primary-900: #0A192F;
+  --color-primary: var(--color-primary-500);
+  --color-primary-light: #e6f4fa;
   --color-primary-foreground: #ffffff;
 
-  /* Typography & Button Text Colors - Light for dark background */
-  --color-heading: #1a75ff; /* Light blue for headings */
+  /* Typography & Button Text Colors */
+  --color-heading: var(--color-text);
   --color-button-primary-text: #ffffff;
-  --color-button-secondary-text: #80c1ff;
+  --color-button-secondary-text: var(--color-primary-500);
 
-  /* Danger/Accent Color Scale - Brighter red */
+  /* Danger/Accent Color Scale - Based on #f21212 */
   --color-danger-50: #fef2f2;
   --color-danger-100: #fee2e2;
   --color-danger-200: #fecaca;
   --color-danger-300: #fca5a5;
   --color-danger-400: #f87171;
-  --color-danger-500: #ef4444;
-  --color-danger-600: #dc2626;
-  --color-danger-700: #b91c1c;
-  --color-danger-800: #991b1b;
-  --color-danger-900: #7f1d1d;
+  --color-danger-500: #f21212;
+  --color-danger-600: #dc1010;
+  --color-danger-700: #b90d0d;
+  --color-danger-800: #991010;
+  --color-danger-900: #7f0e0e;
   --color-accent: var(--color-danger-500);
   --color-danger-foreground: #ffffff;
 
-  /* Success - Brighter green */
+  /* Success - Same as BeFree's */
   --color-success-50: #f0fdf4;
   --color-success-100: #dcfce7;
   --color-success-200: #bbf7d0;
   --color-success-300: #86efac;
   --color-success-400: #4ade80;
-  --color-success-500: #22c55e;
-  --color-success-600: #16a34a;
-  --color-success-700: #15803d;
-  --color-success-800: #166534;
-  --color-success-900: #14532d;
+  --color-success-500: #10b981;
+  --color-success-600: #059669;
+  --color-success-700: #047857;
+  --color-success-800: #065f46;
+  --color-success-900: #064e3b;
   --color-success: var(--color-success-500);
   --color-success-foreground: #ffffff;
 
-  /* Warning - Brighter orange */
+  /* Warning - Same as BeFree's */
   --color-warning-50: #fffbeb;
   --color-warning-100: #fef3c7;
   --color-warning-200: #fde68a;
@@ -239,29 +239,32 @@
   --color-warning: var(--color-warning-500);
   --color-warning-foreground: #000000;
 
-  /* Gray Scale - INVERTED for dark theme */
-  --color-gray-50: #1e293b;
-  --color-gray-100: #334155;
-  --color-gray-200: #475569;
-  --color-gray-300: #64748b;
-  --color-gray-400: #94a3b8;
-  --color-gray-500: #cbd5e1;
-  --color-gray-600: #e2e8f0;
-  --color-gray-700: #f1f5f9;
-  --color-gray-800: #f8fafc;
-  --color-gray-900: #ffffff;
+  /* Gray Scale - standard light, same as BeFree's */
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
 
-  /* Background & Text - DARK MODE */
-  --color-bg: #0f172a; /* Very dark blue-gray (slate-900) */
-  --color-bg-secondary: #1e293b; /* Slate-800 */
-  --color-text: #f1f5f9; /* Light gray text (slate-100) */
-  --color-text-light: #cbd5e1; /* Medium gray text (slate-300) */
-  --color-border: #475569; /* Slate-600 */
-  --color-shadow: rgba(0, 0, 0, 0.7);
+  /* Secondary UI accent, matches BeFree's ocean-blue */
+  --color-teal: #00A896;
+
+  /* Background & Text - LIGHT MODE, matches BeFree's ocean-blue */
+  --color-bg: #E8F2F8;
+  --color-bg-secondary: #FFFFFF;
+  --color-text: #0A192F;
+  --color-text-light: #6b7280;
+  --color-border: #e5e7eb;
+  --color-shadow: rgba(0, 0, 0, 0.1);
 }
 
 
-/* Purple Theme (Alt+3) - Light Mode #6e276e */
+/* Classy Purple Theme (Alt+3) - Light Mode #6e276e */
 [data-theme="purple"] {
   /* Primary - Purple #6e276e scale */
   --color-primary-50: #f8f6fb;
@@ -2012,4 +2015,817 @@
 
 .content-hero-breath {
   animation: contentHeroBreath 4.5s ease-in-out infinite;
+}
+
+
+/* ===== PAGE STYLES ported from befree-20pax ===== */
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    @apply bg-gray-50 text-primary font-sans antialiased;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-feature-settings: 'cv11', 'ss01';
+    font-variation-settings: 'opsz' 32;
+    overflow: hidden;
+  }
+
+/* body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+} */
+
+  html, body, #root {
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary hover:bg-primary-800 text-white font-semibold py-3 px-6 rounded-lg transition-all duration-200 shadow-md hover:shadow-lg active:scale-95;
+    background-color: var(--color-primary);
+  }
+
+  .btn-danger {
+    @apply bg-danger hover:bg-danger-700 text-white font-semibold py-3 px-6 rounded-lg transition-all duration-200 shadow-md hover:shadow-lg active:scale-95;
+    background-color: var(--color-accent);
+  }
+
+  .btn-secondary {
+    @apply bg-white hover:bg-gray-50 text-primary border-2 border-gray-200 hover:border-primary-200 font-medium py-3 px-6 rounded-lg transition-all duration-200 shadow-sm hover:shadow-md active:scale-95;
+    background-color: var(--color-bg-secondary);
+    color: var(--color-primary);
+    border-color: var(--color-border);
+  }
+
+  .card {
+    @apply bg-white rounded-xl shadow-md border border-gray-100 p-6 hover:shadow-lg transition-shadow duration-200;
+    background-color: var(--color-bg-secondary);
+    border-color: var(--color-border);
+  }
+
+  /* Rohit */
+  /* Card hover effect by default (enabled) */
+  .card:hover {
+    @apply shadow-xl;
+  }
+
+  .device-card {
+    @apply bg-white rounded-lg shadow-sm border border-gray-200 hover:shadow-md transition-all duration-200;
+    background-color: var(--color-bg-secondary);
+    border-color: var(--color-border);
+  }
+
+  .control-button {
+    @apply bg-gray-100 hover:bg-gray-200 text-primary font-medium py-2 px-4 rounded-md transition-all duration-150 active:scale-95 touch-manipulation;
+    background-color: var(--color-bg-secondary);
+    color: var(--color-primary);
+  }
+
+  .control-button.active {
+    @apply bg-primary text-white;
+    background-color: var(--color-primary);
+  }
+
+  .status-indicator {
+    @apply w-3 h-3 rounded-full flex-shrink-0;
+  }
+
+  .status-indicator.online {
+    @apply bg-success;
+  }
+
+  .status-indicator.offline {
+    @apply bg-gray-400;
+  }
+
+  .status-indicator.error {
+    @apply bg-danger;
+  }
+
+  .volume-level-green {
+    @apply text-success;
+  }
+
+  .volume-level-yellow {
+    @apply text-warning;
+  }
+
+  .volume-level-red {
+    @apply text-danger;
+  }
+
+  /* Custom scrollbar for modals only */
+  .modal-content {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(209, 213, 219) transparent;
+  }
+
+  .modal-content::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .modal-content::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .modal-content::-webkit-scrollbar-thumb {
+    background-color: rgb(209, 213, 219);
+    border-radius: 3px;
+  }
+}
+
+@layer utilities {
+  .bg-theme-primary {
+    background-color: var(--color-bg);
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .touch-action-manipulation {
+    touch-action: manipulation;
+  }
+
+  .user-select-none {
+    user-select: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .small-screen-tight {
+    padding: 0.25rem 0.5rem !important; /* smaller padding */
+    margin: 0 !important; /* remove extra margins */
+    min-width: auto !important; /* avoid minimum widths */
+  }
+
+  .small-screen-tight > svg {
+    width: 1.25rem !important;  /* ensure icon sizes are visible */
+    height: 1.25rem !important;
+  }
+}
+
+.landing-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.25;
+  animation: orbFloat 8s ease-in-out infinite;
+}
+
+.landing-orb-one {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, #0076A8 0%, transparent 70%);
+  top: -150px;
+  left: -150px;
+  animation-delay: 0s;
+}
+
+.landing-orb-two {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, #00A896 0%, transparent 70%);
+  bottom: -100px;
+  right: -100px;
+  animation-delay: -3s;
+}
+
+.landing-orb-three {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, #0076A8 0%, transparent 70%);
+  top: calc(50% - 200px);
+  left: calc(50% - 200px);
+  animation-delay: -6s;
+}
+
+@keyframes orbFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -20px) scale(1.05); }
+  66% { transform: translate(-20px, 15px) scale(0.95); }
+}
+
+.landing-shell {
+  animation: fadeIn 0.8s ease-out;
+}
+
+.landing-logo-wrap {
+  animation: fadeIn 1s ease-out;
+}
+
+.landing-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.landing-eyebrow-line {
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.landing-eyebrow-text {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 1.1rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.landing-room-title {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
+}
+
+.startup-panel-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(0, 118, 168, 0.25) 0%, transparent 60%);
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.startup-spinner-wrap {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.startup-spinner {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.15);
+  border-top-color: #0076A8;
+  border-right-color: #00A896;
+  animation: spinnerRotate 1s linear infinite;
+}
+
+.startup-spinner-core {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 118, 168, 0.8), rgba(0, 168, 150, 0.4));
+  animation: spinnerPulse 1s ease-in-out infinite;
+}
+
+@keyframes spinnerRotate {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spinnerPulse {
+  0%, 100% { opacity: 0.6; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+.startup-progress-track {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.startup-progress-fill {
+  background: linear-gradient(90deg, #0076A8, #00A896);
+  box-shadow: 0 0 12px rgba(0, 168, 150, 0.5);
+}
+
+@keyframes heroBreath {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.04); opacity: 1; }
+}
+
+.content-hero-breath {
+  animation: heroBreath 3s ease-in-out infinite;
+}
+
+.landing-orb-three {
+  width: 18rem; height: 18rem; top: 45%; left: 50%;
+  transform: translateX(-50%);
+  animation: landingFloatCenter 10s ease-in-out 3s infinite;
+}
+
+@keyframes landingFloatCenter {
+  0%, 100% { transform: translateX(-50%) translateY(0px)   scale(1);    opacity: 0.14; }
+  50%       { transform: translateX(-50%) translateY(-14px) scale(1.04); opacity: 0.24; }
+}
+
+.landing-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.875rem;
+  padding: 0.65rem 1.1rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.landing-eyebrow-text {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: clamp(0.72rem, 0.65rem + 0.3vw, 0.95rem);
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.room-display-card {
+  position: relative;
+  border: 1px solid var(--color-border);
+}
+
+.room-display-title-icon {
+  color: var(--color-primary);
+  filter: drop-shadow(0 2px 8px color-mix(in srgb, var(--color-primary) 20%, transparent));
+}
+
+.room-display-block {
+  position: relative;
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-primary) 3%, var(--color-bg-secondary)) 0%,
+      color-mix(in srgb, var(--color-bg) 55%, var(--color-bg-secondary)) 100%
+    );
+}
+
+.room-display-divider {
+  border-bottom: 1px solid color-mix(in srgb, var(--color-border) 82%, var(--color-primary) 18%);
+}
+
+.room-display-divider::after {
+  content: '';
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--color-primary) 28%, var(--color-border)) 18%,
+    color-mix(in srgb, var(--color-primary) 38%, var(--color-border)) 50%,
+    color-mix(in srgb, var(--color-primary) 28%, var(--color-border)) 82%,
+    transparent 100%
+  );
+}
+
+.room-display-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 78px;
+  padding: 0.35rem 0.6rem;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+}
+
+.room-display-status.is-on {
+  color: var(--color-success-700);
+  background: color-mix(in srgb, var(--color-success) 12%, white);
+  border-color: color-mix(in srgb, var(--color-success) 22%, transparent);
+}
+
+.room-display-status.is-off {
+  color: var(--color-danger-700);
+  background: color-mix(in srgb, var(--color-danger-500) 10%, white);
+  border-color: color-mix(in srgb, var(--color-danger-500) 18%, transparent);
+}
+
+.room-display-icon-shell {
+  width: clamp(82px, 8vw, 108px);
+  height: clamp(82px, 8vw, 108px);
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 220ms ease;
+  border: 1px solid transparent;
+}
+
+.room-display-icon-shell.is-on {
+  color: var(--color-success);
+  background:
+    radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--color-success) 18%, white), transparent 55%),
+    color-mix(in srgb, var(--color-success) 10%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white 55%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--color-success) 12%, transparent),
+    0 0 24px color-mix(in srgb, var(--color-success) 18%, transparent);
+}
+
+.room-display-icon-shell.is-off {
+  color: var(--color-danger-500);
+  background:
+    radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--color-danger-300) 20%, white), transparent 55%),
+    color-mix(in srgb, var(--color-danger-500) 8%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white 55%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--color-danger-500) 10%, transparent),
+    0 0 20px color-mix(in srgb, var(--color-danger-500) 14%, transparent);
+}
+
+.room-display-icon {
+  width: clamp(2rem, 3vw, 2.6rem);
+  height: clamp(2rem, 3vw, 2.6rem);
+  stroke-width: 2.1;
+  filter: drop-shadow(0 4px 10px color-mix(in srgb, currentColor 16%, transparent));
+}
+
+.room-display-icon * {
+  vector-effect: non-scaling-stroke;
+}
+
+.room-display-meter {
+  width: 72%;
+  height: 0.45rem;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--color-border) 85%, white);
+  overflow: hidden;
+  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--color-shadow) 10%, transparent);
+}
+
+.room-display-meter-fill {
+  height: 100%;
+  border-radius: 9999px;
+  transition: background 220ms ease;
+}
+
+.room-display-meter-fill.is-on {
+  background: linear-gradient(90deg, var(--color-success), color-mix(in srgb, var(--color-success) 65%, white));
+}
+
+.room-display-meter-fill.is-off {
+  background: linear-gradient(90deg, var(--color-danger-500), color-mix(in srgb, var(--color-danger-400) 65%, white));
+}
+
+.room-mic-tile {
+  position: relative;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white 65%, transparent),
+    0 8px 20px color-mix(in srgb, var(--color-primary) 6%, transparent);
+  transition: box-shadow 180ms ease, transform 180ms ease;
+}
+
+.room-mic-tile:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white 70%, transparent),
+    0 12px 24px color-mix(in srgb, var(--color-primary) 9%, transparent);
+}
+
+.room-mic-tile-header {
+  position: relative;
+}
+
+.room-mic-control {
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-bg-secondary) 92%, white) 0%,
+      color-mix(in srgb, var(--color-bg) 85%, white) 100%
+    );
+  border-radius: 0.9rem;
+  padding: 0.5rem;
+}
+
+.room-mic-slider-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 0;
+  border-radius: 0.85rem;
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-primary) 4%, white),
+      color-mix(in srgb, var(--color-bg) 90%, white)
+    );
+  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--color-shadow) 10%, transparent);
+  padding: 0.15rem;
+}
+
+.room-mic-divider {
+  border-bottom-width: 1px;
+  border-bottom-style: solid;
+  opacity: 0.95;
+}
+
+.room-mic-action-btn,
+.room-mic-toggle-btn,
+.room-mic-default-btn {
+  min-height: 2.2rem;
+}
+
+.room-mic-default-btn {
+  position: relative;
+}
+
+.room-mic-default-fill {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--color-primary) 18%, transparent),
+    color-mix(in srgb, var(--color-teal) 28%, transparent)
+  );
+  border-radius: inherit;
+}
+
+.byod-card-refined {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+}
+
+.byod-icon-shell-refined {
+  width: clamp(120px, 14vw, 160px);
+  height: clamp(120px, 14vw, 160px);
+  border-radius: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border: 1px solid color-mix(in srgb, var(--color-border) 85%, white);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white 70%, transparent),
+    0 12px 24px color-mix(in srgb, var(--color-primary) 8%, transparent);
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.byod-card-refined:hover .byod-icon-shell-refined {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white 75%, transparent),
+    0 16px 28px color-mix(in srgb, var(--color-primary) 10%, transparent);
+}
+
+.byod-icon-shell-refined.tone-usbc {
+  background:
+    radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--color-primary) 16%, white), transparent 50%),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-primary) 5%, white) 0%,
+      color-mix(in srgb, var(--color-bg) 68%, white) 100%
+    );
+}
+
+.byod-icon-shell-refined.tone-hdmi {
+  background:
+    radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--color-primary-800) 14%, white), transparent 50%),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-primary-800) 5%, white) 0%,
+      color-mix(in srgb, var(--color-bg) 68%, white) 100%
+    );
+}
+
+.byod-icon-shell-refined.tone-airmedia {
+  background:
+    radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--color-teal) 16%, white), transparent 50%),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-teal) 5%, white) 0%,
+      color-mix(in srgb, var(--color-bg) 68%, white) 100%
+    );
+}
+
+.byod-icon-refined {
+  width: clamp(4rem, 7vw, 5.5rem);
+  height: clamp(4rem, 7vw, 5.5rem);
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 8px 16px color-mix(in srgb, currentColor 14%, transparent));
+}
+
+.byod-icon-refined.tone-usbc {
+  color: var(--color-primary);
+  animation: byodIconFloat 3.8s ease-in-out infinite;
+}
+
+.byod-icon-refined.tone-hdmi {
+  color: var(--color-primary-800);
+  animation: byodIconFloat 4s ease-in-out infinite;
+}
+
+.byod-icon-refined.tone-airmedia {
+  color: var(--color-teal);
+  animation: byodIconFloat 4.2s ease-in-out infinite;
+}
+
+.byod-svg-stroke,
+.byod-svg-line {
+  vector-effect: non-scaling-stroke;
+}
+
+.byod-svg-fill {
+  animation: byodSoftGlow 2.8s ease-in-out infinite;
+}
+
+.byod-svg-dot {
+  animation: byodDotPulse 2.4s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.byod-wave-1 {
+  animation: byodWavePulse 2.2s ease-in-out infinite;
+}
+
+.byod-wave-2 {
+  animation: byodWavePulse 2.2s ease-in-out infinite 0.2s;
+}
+
+@keyframes byodIconFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes byodSoftGlow {
+  0%, 100% {
+    opacity: 0.12;
+  }
+  50% {
+    opacity: 0.24;
+  }
+}
+
+@keyframes byodDotPulse {
+  0%, 100% {
+    opacity: 0.78;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes byodWavePulse {
+  0%, 100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.presentation-icon-shell {
+  border-radius: 1.4rem;
+}
+
+.share-shell.is-on {
+  color: var(--color-success);
+  background:
+    radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--color-success) 18%, white), transparent 50%),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-success) 8%, white) 0%,
+      color-mix(in srgb, var(--color-bg) 68%, white) 100%
+    );
+  border-color: color-mix(in srgb, var(--color-success) 20%, white);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white 72%, transparent),
+    0 12px 24px color-mix(in srgb, var(--color-success) 12%, transparent);
+}
+
+.share-shell.is-off {
+  color: var(--color-danger-500);
+  background:
+    radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--color-danger-300) 18%, white), transparent 50%),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-danger-500) 6%, white) 0%,
+      color-mix(in srgb, var(--color-bg) 68%, white) 100%
+    );
+  border-color: color-mix(in srgb, var(--color-danger-500) 18%, white);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white 72%, transparent),
+    0 12px 24px color-mix(in srgb, var(--color-danger-500) 10%, transparent);
+}
+
+@keyframes modesShimmer {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.modes-bar-idle {
+  background: linear-gradient(to right, #ffffff, color-mix(in srgb, var(--color-primary) 6%, white));
+  border-color: color-mix(in srgb, var(--color-primary) 15%, transparent);
+}
+
+.modes-bar-active {
+  background: linear-gradient(
+    120deg,
+    #ffffff 0%,
+    color-mix(in srgb, var(--color-primary) 10%, white) 35%,
+    color-mix(in srgb, var(--color-primary) 18%, white) 55%,
+    #ffffff 100%
+  );
+  background-size: 200% 200%;
+  animation: modesShimmer 4s ease-in-out infinite;
+  border-color: color-mix(in srgb, var(--color-primary) 25%, transparent);
+}
+
+@keyframes cameraTrackingOverlayShimmer {
+  0% {
+    background-position: 0% 50%;
+    opacity: 0.94;
+  }
+  50% {
+    background-position: 100% 50%;
+    opacity: 1;
+  }
+  100% {
+    background-position: 0% 50%;
+    opacity: 0.94;
+  }
+}
+
+.camera-tracking-overlay {
+  background:
+    linear-gradient(
+      120deg,
+      rgba(255, 255, 255, 0.58) 0%,
+      color-mix(in srgb, var(--color-primary) 10%, rgba(255, 255, 255, 0.52)) 30%,
+      color-mix(in srgb, var(--color-primary) 20%, rgba(255, 255, 255, 0.44)) 52%,
+      color-mix(in srgb, var(--color-primary) 12%, rgba(255, 255, 255, 0.50)) 72%,
+      rgba(255, 255, 255, 0.58) 100%
+    );
+  background-size: 220% 220%;
+  -webkit-backdrop-filter: blur(9px) saturate(118%);
+  backdrop-filter: blur(9px) saturate(118%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  animation: cameraTrackingOverlayShimmer 4.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .camera-tracking-overlay {
+    animation: none;
+  }
+}
+
+
+/* ===== PAGE STYLES ported from befree-cafeteria ===== */
+.landing-orb-three {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, #0076A8 0%, transparent 70%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation-delay: -6s;
+}
+
+.room-display-card {
+  position: relative;
+  border: 1px solid var(--color-border);
+  box-shadow:
+    0 10px 30px color-mix(in srgb, var(--color-primary) 8%, transparent),
+    0 6px 16px color-mix(in srgb, var(--color-shadow) 18%, transparent);
+}
+
+.byod-card-refined {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  box-shadow:
+    0 10px 26px color-mix(in srgb, var(--color-primary) 8%, transparent),
+    0 4px 12px color-mix(in srgb, var(--color-shadow) 14%, transparent);
 }

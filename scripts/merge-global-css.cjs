@@ -11,6 +11,8 @@ const ROOMS = [
   ['21pac',  '../Infosys/Indore (Under Development)/21 Pac Boardroom/src/styles/global.css'],
   ['mpr',    '../Infosys/Indore (Under Development)/MPR/src/styles/global.css'],
   ['soc',    '../Infosys/Pune (Completed)/SOC/src/styles/global.css'],
+  ['befree-20pax',     '../BeFree/Gandhinagar (Under Development)/20 Pax Boardroom/src/styles/global.css'],
+  ['befree-cafeteria', '../BeFree/Gandhinagar (Under Development)/Cafeteria/src/styles/global.css'],
 ];
 
 const strip = (s) => s.replace(/^﻿/, '');
