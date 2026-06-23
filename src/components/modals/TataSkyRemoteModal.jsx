@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import Modal from '../ui/Modal';
 import Button from '../ui/Button';
-import DPad from '../ui/DPadV2';
+import DPad from '../ui/DPadV3';
 import { Volume2, VolumeX, Power, Plus, Minus, Tv } from 'lucide-react';
 
 const TataSkyRemoteModal = ({ isOpen, onClose, onTataSkyAction, onChannelPreset }) => {

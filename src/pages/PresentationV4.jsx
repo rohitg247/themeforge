@@ -32,7 +32,7 @@ import { DIGITAL_JOINS, ANALOG_JOINS, SERIAL_JOINS } from '../crestron/joins';
 import { safeSessionStorage } from '../utils/safeStorage';
 import Button from '../components/ui/Button';
 import Toggle from '../components/ui/Toggle';
-import DPad from '../components/ui/DPadV2';
+import DPad from '../components/ui/DPadV3';
 import Card, { CardHeader, CardTitle, CardContent } from '../components/ui/Card';
 
 const sendPulse = (setFn) => {

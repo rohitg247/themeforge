@@ -175,21 +175,21 @@
   --color-shadow: rgba(0, 0, 0, 0.05);
 } */
 
-/* Ocean Blue Theme (Alt+2) - exact match to BeFree's own "ocean-blue" brand theme */
+/* Befree Brand Theme (Alt+2) - exact match to BeFree's own Default/Alt+1 brand theme */
 [data-theme="blue-dark"] {
-  /* Primary Color Scale - Based on #0076A8 (BeFree Ocean Blue) */
-  --color-primary-50: #e6f4fa;
-  --color-primary-100: #cce9f5;
-  --color-primary-200: #99d3eb;
-  --color-primary-300: #66bde1;
-  --color-primary-400: #33a7d7;
-  --color-primary-500: #0076A8;
-  --color-primary-600: #006591;
-  --color-primary-700: #00547a;
-  --color-primary-800: #003f5c;
-  --color-primary-900: #0A192F;
+  /* Primary Color Scale - Based on #6E39A6 (BeFree Vibrant Violet) */
+  --color-primary-50: #F3EEF9;
+  --color-primary-100: #E3D5F4;
+  --color-primary-200: #C7ABE9;
+  --color-primary-300: #AA81DD;
+  --color-primary-400: #8E57D1;
+  --color-primary-500: #6E39A6;
+  --color-primary-600: #5C2E8B;
+  --color-primary-700: #4A2470;
+  --color-primary-800: #381A55;
+  --color-primary-900: #0F0B43;
   --color-primary: var(--color-primary-500);
-  --color-primary-light: #e6f4fa;
+  --color-primary-light: #F3EEF9;
   --color-primary-foreground: #ffffff;
 
   /* Typography & Button Text Colors */
@@ -197,17 +197,17 @@
   --color-button-primary-text: #ffffff;
   --color-button-secondary-text: var(--color-primary-500);
 
-  /* Danger/Accent Color Scale - Based on #f21212 */
-  --color-danger-50: #fef2f2;
-  --color-danger-100: #fee2e2;
-  --color-danger-200: #fecaca;
-  --color-danger-300: #fca5a5;
-  --color-danger-400: #f87171;
-  --color-danger-500: #f21212;
-  --color-danger-600: #dc1010;
-  --color-danger-700: #b90d0d;
-  --color-danger-800: #991010;
-  --color-danger-900: #7f0e0e;
+  /* Danger/Accent Color Scale - Based on #D42048 (BeFree Brand Crimson Red) */
+  --color-danger-50: #FBE9EE;
+  --color-danger-100: #F7D3DD;
+  --color-danger-200: #EFA7BC;
+  --color-danger-300: #E67B9A;
+  --color-danger-400: #DD4F79;
+  --color-danger-500: #D42048;
+  --color-danger-600: #B31B3D;
+  --color-danger-700: #921632;
+  --color-danger-800: #711027;
+  --color-danger-900: #500B1C;
   --color-accent: var(--color-danger-500);
   --color-danger-foreground: #ffffff;
 
@@ -251,15 +251,15 @@
   --color-gray-800: #1f2937;
   --color-gray-900: #111827;
 
-  /* Secondary UI accent, matches BeFree's ocean-blue */
-  --color-teal: #00A896;
+  /* Secondary UI accent, matches BeFree's brand */
+  --color-teal: #266DF0;
 
-  /* Background & Text - LIGHT MODE, matches BeFree's ocean-blue */
-  --color-bg: #E8F2F8;
+  /* Background & Text - LIGHT MODE, matches BeFree's brand */
+  --color-bg: #E3D5F4;
   --color-bg-secondary: #FFFFFF;
-  --color-text: #0A192F;
+  --color-text: #0F0B43;
   --color-text-light: #6b7280;
-  --color-border: #e5e7eb;
+  --color-border: #E3D5F4;
   --color-shadow: rgba(0, 0, 0, 0.1);
 }
 

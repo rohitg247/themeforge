@@ -8,7 +8,7 @@ import { safeSessionStorage } from '../utils/safeStorage';
 import MicControl from '../components/devices/MicControl';
 import Button from '../components/ui/Button';
 import Toggle from '../components/ui/Toggle';
-import DPadV2 from '../components/ui/DPadV2';
+import DPadV3 from '../components/ui/DPadV3';
 import Card, { CardHeader, CardTitle, CardContent } from '../components/ui/Card';
 
 // ── Pulse helper ──────────────────────────────────────────────────────────────
@@ -342,7 +342,7 @@ const CameraPanel = ({ label, joins, isDisabled }) => {
                 <p className="text-xs touchPanel:text-sm font-semibold uppercase tracking-wide mb-1" style={{ color: 'var(--color-text-light)' }}>
                   Pan / Tilt
                 </p>
-                <DPadV2 onDirectionDown={handleDirectionDown} onDirectionUp={handleDirectionUp} isTouchPanel={false} />
+                <DPadV3 onDirectionDown={handleDirectionDown} onDirectionUp={handleDirectionUp} isTouchPanel={false} />
               </div>
               <div className="flex flex-col items-center gap-3 touchPanel:gap-4 w-28 touchPanel:w-36">
                 <p className="text-xs touchPanel:text-sm font-semibold uppercase tracking-wide mb-1" style={{ color: 'var(--color-text-light)' }}>
